@@ -1,0 +1,42 @@
+name: jusnity-jwt-algorithm-lab-main
+
+services:
+  idp:
+    build:
+      context: .
+      dockerfile: idp/Dockerfile
+    environment:
+      KEYS_DIR: /keys
+    volumes:
+      # 秘密鍵（試験アサーションの署名用）を読み込むのは IdP だけ。
+      - ./keys:/keys:ro
+    # 外部 IdP は公開鍵の配布と試験アサーションの署名を行う。ホストのポートは公開しない（演習環境内でだけ使う）。
+    expose:
+      - "8000"
+    healthcheck:
+      test: ["CMD-SHELL", "python3 -c \"import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8000/ready',timeout=2).status==200 else 1)\""]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  authz:
+    build:
+      context: .
+      dockerfile: authz/Dockerfile
+    environment:
+      KEYS_DIR: /keys
+      DEMO_SECRET_FILE: /app/data/demo_secret.txt
+    volumes:
+      # 認可サーバーには各 IdP の公開鍵だけをファイル単位で渡す（秘密鍵は渡さない）。
+      - ./keys/partner_a_rsa_public.jwk.json:/keys/partner_a_rsa_public.jwk.json:ro
+      - ./keys/partner_b_ec_public.jwk.json:/keys/partner_b_ec_public.jwk.json:ro
+    depends_on:
+      idp:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:${LAB_PORT:-26360}:8000"
+    healthcheck:
+      test: ["CMD-SHELL", "python3 -c \"import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8000/ready',timeout=2).status==200 else 1)\""]
+      interval: 2s
+      timeout: 3s
+      retries: 30

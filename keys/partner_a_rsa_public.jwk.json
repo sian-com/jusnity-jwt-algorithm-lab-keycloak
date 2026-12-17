@@ -1,0 +1,9 @@
+{
+  "e": "AQAB",
+  "key_ops": [
+    "verify"
+  ],
+  "kid": "partner-a-key-1",
+  "kty": "RSA",
+  "n": "2fMa-j1feFlL58PsHwixCqmo_QfSbxq_tZkJT9w9LB5n9UL4DpXrzVYSRuLZy9_-3XiL2g42Dms2_EH7BJ775hd0rlrUZdhrTnyLO_ebAD7Y01gOZVfO2NfpwmzF0yCHBCYdomtbLKrNUHUkTg4lsAXB_eHb6rU91FQy2JMMCZ8fd0CNcBaKYyp5b1OWiA96P_eHNkxi2SalAxr0U22ghga3ODFXYd93SpGBQ6z_5-r2hAn07-ZctExjdvZTShp3R_zRx6PZEet3KTrPnNzQ0xC_5IbtIcuNbNS0PLw46pWBpbOz8BCZ132YJMzCjreVZbV1kn7BPFWjuj34xBsejQ"
+}

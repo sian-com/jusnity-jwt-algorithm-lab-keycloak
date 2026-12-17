@@ -1,0 +1,7 @@
+{
+  "crv": "P-256",
+  "kid": "partner-b-key-1",
+  "kty": "EC",
+  "x": "4hWLBuTrtcsTr8sZK2e8Gm1rfO2fTw4BjCgi_lpdZSA",
+  "y": "g0NJYIGdaDn4fmvPBZUgTuKkT3-ZiZ0OVBjfOQbAB0c"
+}
